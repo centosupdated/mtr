@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.54
-Release: 5
+Release: 6
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -98,6 +98,9 @@ if [ -d $RPM_BUILD_ROOT ]; then rm -rf $RPM_BUILD_ROOT; fi
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Tue Jun 15 2004 Elliot Lee <sopwith@redhat.com>
+- rebuilt
+
 * Wed Apr 21 2004 Phil Knirsch <pknirsch@redhat.com> 0.54-5
 - Removed absolute path for Icon in desktop file (#120170)
 
