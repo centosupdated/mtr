@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.69
-Release: 2
+Release: 3
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -95,6 +95,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Wed Mar 02 2005 Phil Knirsch <pknirsch@redhat.com> 2:0.69-3
+- bump release and rebuild with gcc 4
+
 * Thu Feb 10 2005 Karsten Hopp <karsten@redhat.de> 2:0.69-2 
 - build with --enable-gtk2 (John Thacker)
 
