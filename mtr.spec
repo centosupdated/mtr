@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
-Version: 0.52
-Release: 3
+Version: 0.54
+Release: 1
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -35,13 +35,11 @@ aclocal
 automake -a
 autoconf
 
-%configure
-
 %build
+%configure
 make && mv mtr xmtr && make distclean
-
 # mmm, broken configure script
- export GTK_CONFIG=/dev/null 
+export GTK_CONFIG=/dev/null 
 %configure
 make
 
@@ -94,6 +92,9 @@ if [ -d $RPM_BUILD_ROOT ]; then rm -rf $RPM_BUILD_ROOT; fi
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Sat Oct 18 2003 Florian La Roche <Florian.LaRoche@redhat.de>
+- update to 0.54
+
 * Wed Jun 04 2003 Elliot Lee <sopwith@redhat.com>
 - rebuilt
 
