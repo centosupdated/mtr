@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.54
-Release: 9
+Release: 10
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -107,6 +107,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Oct 18 2004 Phil Knirsch <pknirsch@redhat.com> 2:0.54-10
+- rebuilt
+
 * Wed Oct 06 2004 Phil Knirsch <pknirsch@redhat.com> 2:0.54-9
 - Add CVE patch for security reasons (#129386)
 - Add patch to fix broken --address option (#132628)
