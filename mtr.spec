@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.54
-Release: 4
+Release: 5
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -72,7 +72,7 @@ Type=Application
 Comment=Traces packets between two network hosts
 Exec=xmtr
 Terminal=false
-Icon=/usr/share/pixmaps/mtr_icon.xpm
+Icon=mtr_icon.xpm
 Encoding=UTF-8
 X-Desktop-File-Install-Version=0.2
 Categories=X-Red-Hat-Base;System;Application;
@@ -98,6 +98,9 @@ if [ -d $RPM_BUILD_ROOT ]; then rm -rf $RPM_BUILD_ROOT; fi
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Wed Apr 21 2004 Phil Knirsch <pknirsch@redhat.com> 0.54-5
+- Removed absolute path for Icon in desktop file (#120170)
+
 * Mon Feb 16 2004 Phil Knirsch <pknirsch@redhat.com>
 - Added IPv6 patch from ftp://ftp.kame.net/pub/kame/misc/mtr-054-*
 - Enabled IPv6 in mtr.
