@@ -1,13 +1,14 @@
 Summary: Ping/Traceroute network diagnostic tool
 Name: mtr
 Version: 0.42
-Release: 6
+Release: 7
 Serial:	1
 Group: Applications/Internet
 License: GPL
 URL: http://www.BitWizard.nl/mtr
 Source:	%{name}-%{version}.tar.gz
 Patch0:	%{name}-0.41-dest.patch
+Patch1: %{name}-0.42-proto.patch
 Buildroot: %{_tmppath}/%{name}-%{version}-root
 Icon: %{name}.gif
 
@@ -29,6 +30,8 @@ This is the Gtk interface for the mtr network diagnostic tool.
 %prep
 %setup -q
 %patch0 -p1 -b .dest
+%patch1 -p1 -b .proto
+autoconf
 
 %configure
 
@@ -79,6 +82,9 @@ if [ -d $RPM_BUILD_ROOT ]; then rm -r $RPM_BUILD_ROOT; fi
 /usr/share/pixmaps/mtr_icon.xpm
 
 %changelog
+* Fri Oct 20 2000 Bill Nottingham <notting@redhat.com>
+- fix autoconf check for resolver functions
+
 * Fri Jul 21 2000 Bill Nottingham <notting@redhat.com>
 - fix group
 
