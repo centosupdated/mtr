@@ -1,7 +1,7 @@
 Summary: Ping/Traceroute network diagnostic tool
 Name: mtr
 Version: 0.42
-Release: 8
+Release: 9
 Serial:	1
 Group: Applications/Internet
 License: GPL
@@ -84,6 +84,9 @@ if [ -d $RPM_BUILD_ROOT ]; then rm -r $RPM_BUILD_ROOT; fi
 /usr/share/pixmaps/mtr_icon.xpm
 
 %changelog
+* Sun Jun 24 2001 Elliot Lee <sopwith@redhat.com>
+- Bump release + rebuild.
+
 * Mon Feb 12 2001 Preston Brown <pbrown@redhat.com>
 - don't advertise gtk support in non-gtk binary (#27172)
 
