@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
-Version: 0.54
-Release: 10
+Version: 0.69
+Release: 1
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -10,13 +10,7 @@ Source:	ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
 Source1: xmtr.consolehelper
 Source2: xmtr.pam
 Patch0:	mtr-0.49-s390x.patch
-Patch1:	mtr-0.54-ipv6-kame.patch
-Patch2:	mtr-0.48-nogtk.patch
-Patch3:	mtr-0.52-SA_LEN.patch
-Patch4:	mtr-0.54-servfail.patch
-Patch5:	mtr-0.54-CVE-2002-0497.patch
-Patch6:	mtr-0.54-ipv6-ifaddr.patch
-Patch7:	mtr-0.54-ipv6-ip6arpa.patch
+Patch1:	mtr-0.69-CVE-2002-0497.patch
 BuildRequires: ncurses-devel libtermcap-devel
 BuildRequires: automake, gtk+-devel
 
@@ -41,13 +35,7 @@ diagnostic tool.
 %prep
 %setup -q
 %patch0 -p1 -b .s390x
-%patch1 -p1 -b .ipv6-kame
-%patch2 -p1 -b .nogtk
-%patch3 -p1 -b .SA_LEN
-%patch4 -p1 -b .servfail
-%patch5 -p1 -b .CVE-2002-0497
-%patch6 -p1 -b .ipv6-ifaddr
-%patch7 -p1 -b .ipv6-ip6arpa
+%patch1 -p1 -b .CVE-2002-0497
 aclocal
 automake -a
 autoconf
@@ -107,6 +95,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Wed Feb 09 2005 Phil Knirsch <pknirsch@redhat.com> 2:0.69-1
+- Updated to mtr-0.69
+- Dropped quite a few patches
+- Forewardported the CVE patch
+
 * Mon Oct 18 2004 Phil Knirsch <pknirsch@redhat.com> 2:0.54-10
 - rebuilt
 
