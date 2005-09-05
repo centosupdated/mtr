@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.69
-Release: 3
+Release: 4
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -11,6 +11,7 @@ Source1: xmtr.consolehelper
 Source2: xmtr.pam
 Patch0:	mtr-0.49-s390x.patch
 Patch1:	mtr-0.69-CVE-2002-0497.patch
+Patch2:	mtr-0.69-format.patch
 BuildRequires: ncurses-devel libtermcap-devel
 BuildRequires: automake, gtk2-devel
 
@@ -36,6 +37,7 @@ diagnostic tool.
 %setup -q
 %patch0 -p1 -b .s390x
 %patch1 -p1 -b .CVE-2002-0497
+%patch2 -p1 -b .format
 aclocal
 automake -a
 autoconf
@@ -95,6 +97,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Sep 05 2005 Phil Knirsch <pknirsch@redhat.com> 2:0.69-4
+- Made the output, especially for reports much more readable (#147865)
+
 * Wed Mar 02 2005 Phil Knirsch <pknirsch@redhat.com> 2:0.69-3
 - bump release and rebuild with gcc 4
 
