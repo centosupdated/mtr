@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.69
-Release: 4
+Release: 5
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -99,6 +99,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Fri Oct  7 2005 Tomas Mraz <tmraz@redhat.com> 2:0.69-5
+- use include instead of pam_stack in pam config
+
 * Mon Sep 05 2005 Phil Knirsch <pknirsch@redhat.com> 2:0.69-4
 - Made the output, especially for reports much more readable (#147865)
 - Fixed --address option (#162029)
