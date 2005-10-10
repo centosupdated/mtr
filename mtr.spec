@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.69
-Release: 5
+Release: 6
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -13,8 +13,7 @@ Patch0:	mtr-0.49-s390x.patch
 Patch1:	mtr-0.69-CVE-2002-0497.patch
 Patch2:	mtr-0.69-format.patch
 Patch3:	mtr-0.69-address.patch
-BuildRequires: ncurses-devel libtermcap-devel
-BuildRequires: automake, gtk2-devel
+BuildRequires: ncurses-devel libtermcap-devel automake gtk2-devel gtk+-devel
 
 Buildroot: %{_tmppath}/%{name}-%{version}-root
 
@@ -99,6 +98,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Oct 10 2005 Phil Knirsch <pknirsch@redhat.com> 2:0.69-6
+- Added missing gtk+-devel BuildPreReq (#168215)
+
 * Fri Oct  7 2005 Tomas Mraz <tmraz@redhat.com> 2:0.69-5
 - use include instead of pam_stack in pam config
 
