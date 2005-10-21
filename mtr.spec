@@ -91,7 +91,7 @@ rm -rf $RPM_BUILD_ROOT
 %files gtk
 %defattr(-,root,root)
 %config(missingok) %{_datadir}/applications/net-xmtr.desktop
-%attr(0755,root,root) %{_bindir}/xmtr
+%attr(0755,root,root) %{_bindir}/xmtr.bin
 %{_bindir}/xmtr
 %{_sysconfdir}/pam.d/*
 %{_sysconfdir}/security/console.apps/*
