@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.69
-Release: 7
+Release: 7.1
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -98,6 +98,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Fri Dec 09 2005 Jesse Keating <jkeating@redhat.com>
+- rebuilt
+
 * Fri Oct 21 2005 Phil Knirsch <pknirsch@redhat.com> 2:0.69-7
 - Fixed xmtr to be installed in /usr/bin instead of /usr/X11R6/bin (#170945)
 
