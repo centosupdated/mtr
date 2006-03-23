@@ -9,6 +9,7 @@ URL: http://www.BitWizard.nl/mtr
 Source:	ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
 Source1: xmtr.consolehelper
 Source2: xmtr.pam
+Patch0:	mtr-0.70-resolv.patch
 Patch1:	mtr-0.69-CVE-2002-0497.patch
 Patch2:	mtr-0.69-format.patch
 BuildRequires: ncurses-devel gtk2-devel
@@ -33,6 +34,7 @@ diagnostic tool.
 
 %prep
 %setup -q
+%patch0 -p1 -b .resolv
 %patch1 -p1 -b .CVE-2002-0497
 %patch2 -p1 -b .format
 
@@ -93,6 +95,7 @@ rm -rf $RPM_BUILD_ROOT
 %changelog
 * Thu Mar 23 2006 Miroslav Lichvar <mlichvar@redhat.com> - 2:0.70-1
 - update to mtr-0.70
+- replace s390x patch, drop automake dependency
 
 * Fri Feb 10 2006 Jesse Keating <jkeating@redhat.com> - 2:0.69-7.2.1
 - bump again for double-long bug on ppc(64)
