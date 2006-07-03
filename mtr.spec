@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.71
-Release: 2
+Release: 3
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -12,6 +12,7 @@ Source2: xmtr.pam
 Patch1:	mtr-0.69-CVE-2002-0497.patch
 Patch2:	mtr-0.69-format.patch
 Patch3: mtr-0.71-underflow.patch
+Patch4: mtr-0.71-ipv6-resolvehostname.patch 
 BuildRequires: ncurses-devel gtk2-devel
 
 Buildroot: %{_tmppath}/%{name}-%{version}-root
@@ -37,6 +38,7 @@ diagnostic tool.
 %patch1 -p1 -b .CVE-2002-0497
 %patch2 -p1 -b .format
 %patch3 -p1 -b .underflow
+%patch4 -p1 -b .resolvehostname
 
 %build
 %configure --enable-gtk2
@@ -93,6 +95,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Jul 3 2006 Marcela Maslanova <mmaslano@redhat.com> - 2:0.71-3
+- bugzilla #195458 – reverse-map bug in mtr and patch - resolving ipv6 hostname correctly
+
 * Tue May 30 2006 Marcela Maslanova <mmaslano@redhat.com> - 2:0.71-2
 - underflow solved
 
