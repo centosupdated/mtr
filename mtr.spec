@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool.
 Name: mtr
 Version: 0.71
-Release: 3
+Release: 3.1
 Epoch:	2
 Group: Applications/Internet
 License: GPL
@@ -95,6 +95,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Wed Jul 12 2006 Jesse Keating <jkeating@redhat.com> - 2:0.71-3.1
+- rebuild
+
 * Mon Jul 3 2006 Marcela Maslanova <mmaslano@redhat.com> - 2:0.71-3
 - bugzilla #195458 – reverse-map bug in mtr and patch - resolving ipv6 hostname correctly
 
