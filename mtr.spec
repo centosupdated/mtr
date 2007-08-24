@@ -1,10 +1,10 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.72
-Release: 2
+Release: 3%{?dist}
 Epoch:	2
 Group: Applications/Internet
-License: GPL
+License: GPLv2+
 URL: http://www.BitWizard.nl/mtr
 Source:	ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
 Source1: xmtr.consolehelper
@@ -88,6 +88,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Fri Aug 24 2007 Marcela Maslanova <mmaslano@redhat.com> - 2:0.72-3
+- rebuild for mas rebuild
+- check license
+
 * Thu Mar 15 2007 Karsten Hopp <karsten@redhat.com> 2:0.72-2
 - rebuild with current gtk2 to add png support (#232013)
 
