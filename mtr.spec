@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.72
-Release: 3%{?dist}
+Release: 4%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -88,6 +88,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Tue Feb 19 2008 Fedora Release Engineering <rel-eng@fedoraproject.org> - 2:0.72-4
+- Autorebuild for GCC 4.3
+
 * Fri Aug 24 2007 Marcela Maslanova <mmaslano@redhat.com> - 2:0.72-3
 - rebuild for mas rebuild
 - check license
