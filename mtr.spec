@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.72
-Release: 4%{?dist}
+Version: 0.73
+Release: 1%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -13,7 +13,7 @@ Source3: net-x%{name}.desktop
 Patch1:	mtr-0.69-CVE-2002-0497.patch
 Patch2:	mtr-0.69-format.patch
 Patch3: mtr-0.71-underflow.patch
-BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
+BuildRequires: ncurses-devel gtk2-devel desktop-file-utils gtk+-devel
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -40,8 +40,10 @@ diagnostic tool.
 %patch3 -p1 -b .underflow
 
 %build
+# mtr-0.73 has an error in ./configure, we need to create new one
+autoreconf
 %configure --enable-gtk2
-make && mv mtr xmtr && make distclean
+make %{?_smp_mflags} && mv mtr xmtr && make distclean
 %configure --without-gtk
 make %{?_smp_mflags}
 
@@ -88,6 +90,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Wed May 21 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.73
+- Updated to 0.73
+- Fixed mtr-0.69-CVE-2002-0497.patch
+- Added build requirement for GTK+
+
 * Tue Feb 19 2008 Fedora Release Engineering <rel-eng@fedoraproject.org> - 2:0.72-4
 - Autorebuild for GCC 4.3
 
