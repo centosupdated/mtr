@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.73
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -90,7 +90,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
-* Wed May 21 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.73
+* Tue Sep 02 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.73-2
+- Minor fix in the patch underflow
+
+* Wed May 21 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.73-1
 - Updated to 0.73
 - Fixed mtr-0.69-CVE-2002-0497.patch
 - Added build requirement for GTK+

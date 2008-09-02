@@ -11,4 +11,4 @@
 +  
    if ( addrcmp( (void *) &(host[index].addr),
  		(void *) &unspec_addr, af ) == 0 ) {
-     // should be out of if as addr can change
+     /* should be out of if as addr can change */
