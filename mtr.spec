@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.73
-Release: 2%{?dist}
+Version: 0.74
+Release: 1%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -40,8 +40,6 @@ diagnostic tool.
 %patch3 -p1 -b .underflow
 
 %build
-# mtr-0.73 has an error in ./configure, we need to create new one
-autoreconf
 %configure --enable-gtk2
 make %{?_smp_mflags} && mv mtr xmtr && make distclean
 %configure --without-gtk
@@ -90,6 +88,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Thu Sep 09 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.74-1
+- Updated to 0.74
+
 * Tue Sep 02 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.73-2
 - Minor fix in the patch underflow
 
