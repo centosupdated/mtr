@@ -83,6 +83,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %changelog
 * Tue Sep 23 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.75-1
+- Updated to 0.75
 - Removed confusing underflow patch
 - Removed format patch bacause of -w option
 
