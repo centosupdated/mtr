@@ -1,8 +1,8 @@
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.74
+Version: 0.75
 Release: 1%{?dist}
-Epoch:	2
+Epoch:	1
 Group: Applications/Internet
 License: GPLv2+
 URL: http://www.BitWizard.nl/mtr
@@ -10,9 +10,6 @@ Source:	ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
 Source1: xmtr.consolehelper
 Source2: xmtr.pam
 Source3: net-x%{name}.desktop
-Patch1:	mtr-0.69-CVE-2002-0497.patch
-Patch2:	mtr-0.69-format.patch
-Patch3: mtr-0.71-underflow.patch
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils gtk+-devel
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -35,9 +32,6 @@ diagnostic tool.
 
 %prep
 %setup -q
-%patch1 -p1 -b .CVE-2002-0497
-%patch2 -p1 -b .format
-%patch3 -p1 -b .underflow
 
 %build
 %configure --enable-gtk2
@@ -88,6 +82,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Tue Sep 23 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.75-1
+- Removed confusing underflow patch
+- Removed format patch bacause of -w option
+
 * Thu Sep 09 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.74-1
 - Updated to 0.74
 
