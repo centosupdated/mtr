@@ -2,7 +2,7 @@ Summary: A network diagnostic tool
 Name: mtr
 Version: 0.75
 Release: 1%{?dist}
-Epoch:	1
+Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
 URL: http://www.BitWizard.nl/mtr
