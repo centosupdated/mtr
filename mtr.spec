@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.75
-Release: 6%{?dist}
+Version: 0.79
+Release: 1%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -10,8 +10,6 @@ Source:	ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
 Source1: xmtr.consolehelper
 Source2: xmtr.pam
 Source3: net-x%{name}.desktop
-Patch0: mtr-0.75-fd-flags.path
-Patch1: mtr075-rh516603.patch
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
@@ -34,8 +32,6 @@ diagnostic tool.
 
 %prep
 %setup -q
-%patch0 -p1 -b .fd-flags
-%patch1 -p1 -b .rh516603
 
 %build
 %configure --enable-gtk2
@@ -86,6 +82,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Jun 28 2010 Adam Tkac <atkac redhat com> 2:0.79-1
+- update to 0.79
+- patches merged
+  - mtr-0.75-fd-flags.path
+  - mtr075-rh516603.patch
+
 * Mon Dec 07 2009 Adam Tkac <atkac redhat com> 2:0.75-6
 - install mtr as SUID binary (#518828)
 - use fprintf instead of perror when getaddrinfo fails (#516603)
