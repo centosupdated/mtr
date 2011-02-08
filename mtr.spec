@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.80
-Release: 2%{?dist}
+Release: 3%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -91,6 +91,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Tue Feb 08 2011 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2:0.80-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_15_Mass_Rebuild
+
 * Wed Nov 03 2010 Adam Tkac <atkac redhat com> 2:0.80-2
 - use file capabilities instead of SUID (#646479)
 
