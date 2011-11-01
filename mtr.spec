@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.80
-Release: 3%{?dist}
+Version: 0.81
+Release: 1%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -13,7 +13,7 @@ Source3: net-x%{name}.desktop
 
 Patch1: mtr-crash-in-xml-mode.patch
 Patch2: mtr-xml-format-fixes.patch
-Patch3: mtr-now-waits-for-last-response.patch
+Patch3: mtr081-rh703549.patch
 
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
 
@@ -40,7 +40,7 @@ diagnostic tool.
 
 %patch1 -p1
 %patch2 -p1
-%patch3 -p1
+%patch3 -p1 -b .rh703549
 
 %build
 %configure --enable-gtk2
@@ -91,6 +91,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Tue Nov 01 2011 Adam Tkac <atkac redhat com> - 2:0.81-1
+- update to 0.81
+- mtr-now-waits-for-last-response.patch is no longer needed
+- fixed wide report output (#703549)
+
 * Tue Feb 08 2011 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2:0.80-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_15_Mass_Rebuild
 
