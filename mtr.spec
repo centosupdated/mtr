@@ -1,6 +1,6 @@
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.81
+Version: 0.82
 Release: 1%{?dist}
 Epoch:	2
 Group: Applications/Internet
@@ -91,6 +91,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Wed Dec 07 2011 Adam Tkac <atkac redhat com> - 2:0.82-1
+- update to 0.82
+
 * Tue Nov 01 2011 Adam Tkac <atkac redhat com> - 2:0.81-1
 - update to 0.81
 - mtr-now-waits-for-last-response.patch is no longer needed
