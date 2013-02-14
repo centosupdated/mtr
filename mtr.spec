@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.82
-Release: 4%{?dist}
+Release: 5%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -68,7 +68,10 @@ ln -fs consolehelper $RPM_BUILD_ROOT/%{_bindir}/xmtr
 
 mkdir -p $RPM_BUILD_ROOT/%{_datadir}/applications
 
-desktop-file-install --vendor="fedora"				\
+desktop-file-install \
+%if 0%{?fedora} && 0%{?fedora} < 19
+	--vendor="fedora"				\
+%endif
 	--dir=${RPM_BUILD_ROOT}/%{_datadir}/applications		\
 	%{SOURCE3}
 
@@ -83,7 +86,11 @@ rm -rf $RPM_BUILD_ROOT
 
 %files gtk
 %defattr(-,root,root,-)
+%if 0%{?fedora} && 0%{?fedora} < 19
 %{_datadir}/applications/fedora-net-x%{name}.desktop
+%else
+%{_datadir}/applications/net-x%{name}.desktop
+%endif
 %attr(0755,root,root) %{_bindir}/xmtr.bin
 %{_bindir}/xmtr
 %config(noreplace) %{_sysconfdir}/pam.d/*
@@ -91,6 +98,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Thu Feb 14 2013 Toshio Kuratomi <toshio@fedoraproject.org> - 2:0.82-5
+- Remove --vendor flag from desktop-file-install https://fedorahosted.org/fesco/ticket/1077
+
 * Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2:0.82-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 
