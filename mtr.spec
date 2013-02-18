@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.82
-Release: 5%{?dist}
+Version: 0.83
+Release: 1%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -13,7 +13,6 @@ Source3: net-x%{name}.desktop
 
 Patch1: mtr-crash-in-xml-mode.patch
 Patch2: mtr-xml-format-fixes.patch
-Patch3: mtr081-rh703549.patch
 
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
 
@@ -40,7 +39,6 @@ diagnostic tool.
 
 %patch1 -p1
 %patch2 -p1
-%patch3 -p1 -b .rh703549
 
 %build
 %configure --enable-gtk2
@@ -98,6 +96,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Feb 18 2013 Adam Tkac <atkac redhat com> - 2:0.83-1
+- update to 0.83
+- patches merged
+  - mtr081-rh703549.patch
+
 * Thu Feb 14 2013 Toshio Kuratomi <toshio@fedoraproject.org> - 2:0.82-5
 - Remove --vendor flag from desktop-file-install https://fedorahosted.org/fesco/ticket/1077
 
