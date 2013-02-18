@@ -1,7 +1,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.83
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch:	2
 Group: Applications/Internet
 License: GPLv2+
@@ -13,8 +13,10 @@ Source3: net-x%{name}.desktop
 
 Patch1: mtr-crash-in-xml-mode.patch
 Patch2: mtr-xml-format-fixes.patch
+Patch3: mtr-glib2.patch
 
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
+BuildRequires: autoconf automake libtool
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -39,8 +41,11 @@ diagnostic tool.
 
 %patch1 -p1
 %patch2 -p1
+touch ChangeLog
+%patch3 -p1 -b .glib2
 
 %build
+autoreconf -fiv
 %configure --enable-gtk2
 make %{?_smp_mflags} && mv mtr xmtr && make distclean
 %configure --without-gtk
@@ -96,6 +101,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Feb 18 2013 Adam Tkac <atkac redhat com> - 2:0.83-2
+- make non-gtk version of mtr buildable
+
 * Mon Feb 18 2013 Adam Tkac <atkac redhat com> - 2:0.83-1
 - update to 0.83
 - patches merged
