@@ -95,6 +95,7 @@ desktop-file-install \
 %changelog
 * Sun Aug 04 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-1
 - update to 0.85
+- fix bogus dates in changelog
 
 * Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2:0.84-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
@@ -173,7 +174,7 @@ desktop-file-install \
 - Removed confusing underflow patch
 - Removed format patch bacause of -w option
 
-* Thu Sep 09 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.74-1
+* Tue Sep 09 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.74-1
 - Updated to 0.74
 
 * Tue Sep 02 2008 Zdenek Prikryl <zprikryl@redhat.com> - 2:0.73-2
@@ -373,7 +374,7 @@ desktop-file-install \
 - Included Olav Kvittem's patch to do packetsize option.
 - Made the timekeeping in micro seconds.
 
-* Wed Jun 10 1999 Ryan Weaver <ryanw@infohwy.com>
+* Thu Jun 10 1999 Ryan Weaver <ryanw@infohwy.com>
   [mtr-0.39-1]
 - Updated to version 0.39.
 
