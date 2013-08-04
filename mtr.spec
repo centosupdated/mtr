@@ -14,6 +14,7 @@ Source3: net-x%{name}.desktop
 Patch1: mtr-crash-in-xml-mode.patch
 Patch2: mtr-xml-format-fixes.patch
 Patch3: mtr-default-hostname.patch
+Patch4: mtr-ipv6-on-ipv4-only.patch
 
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
 BuildRequires: autoconf automake libtool
@@ -40,6 +41,7 @@ diagnostic tool.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
 
 %build
 %configure --enable-gtk2
