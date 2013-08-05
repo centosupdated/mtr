@@ -1,15 +1,17 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.85
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
 URL: http://www.BitWizard.nl/mtr
-Source: ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
+Source: %{name}-%{version}.tar.xz
 Source1: xmtr.consolehelper
 Source2: xmtr.pam
 Source3: net-x%{name}.desktop
+# script will remove all object files from upstream tarball
+Source4: generate-tarball.sh
 
 Patch1: mtr-crash-in-xml-mode.patch
 Patch2: mtr-xml-format-fixes.patch
@@ -95,6 +97,9 @@ desktop-file-install \
 %{_datadir}/pixmaps/mtr_icon.xpm
 
 %changelog
+* Mon Aug 05 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-2
+- add generate-tarball.sh script
+
 * Sun Aug 04 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-1
 - update to 0.85
 - fix bogus dates in changelog
