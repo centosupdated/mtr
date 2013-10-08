@@ -3,7 +3,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.85
-Release: 4%{?dist}
+Release: 3%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
@@ -95,15 +95,13 @@ desktop-file-install \
 %endif
 
 %changelog
-* Tue Oct  1 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-4
+* Tue Oct 01 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-3
+- enable hardened build
 - migrate from consolehelper to policykit (#502750)
 - specfile cleanup
 - introduce grace period (#1009051)
 - query all ipv6 nameservers (#966174)
 - add missing documentation (#1015552)
-
-* Sat Sep 14 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-3
-- enable hardened build
 
 * Mon Aug 05 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-2
 - add generate-tarball.sh script
