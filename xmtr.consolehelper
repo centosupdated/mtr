@@ -1,3 +1,0 @@
-USER=root
-PROGRAM=/usr/bin/xmtr.bin
-SESSION=true
