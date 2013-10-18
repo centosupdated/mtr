@@ -1,5 +1,4 @@
 cf6e427e5ce1d342057aec1a1544e089  net-xmtr.desktop
 c4fb53f4fdb3bbccdace06d34be87dd0  org.fedoraproject.mtr.policy
 8a65f6aec5e2d5f1a665aa76ae649bc9  mtr-gtk-pkexec-wrapper.sh
-c1dc8d422b384491dba9933ebf954bb1  mtr-0.85.tar.xz
-67a4828b875b54e2ba74a90dcfb1774a  generate-tarball.sh
+5e665c617e5659b6ec3e201ee7488eb1  mtr-0.85.tar.gz

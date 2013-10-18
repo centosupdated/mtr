@@ -3,17 +3,15 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.85
-Release: 3%{?dist}
+Release: 4%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
 URL: http://www.BitWizard.nl/mtr
-Source: %{name}-%{version}.tar.xz
+Source: ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
 Source1: net-x%{name}.desktop
-# script will remove all object files from upstream tarball
-Source2: generate-tarball.sh
-Source3: mtr-gtk-pkexec-wrapper.sh
-Source4: org.fedoraproject.mtr.policy
+Source2: mtr-gtk-pkexec-wrapper.sh
+Source3: org.fedoraproject.mtr.policy
 
 Patch1: mtr-crash-in-xml-mode.patch
 Patch2: mtr-xml-format-fixes.patch
@@ -64,8 +62,8 @@ make %{?_smp_mflags}
 %install
 install -D -p -m 0755 mtr %{buildroot}/%{_sbindir}/mtr
 install -D -p -m 0755 xmtr.bin %{buildroot}/%{_bindir}/xmtr.bin
-install -D -p -m 0755 %{SOURCE3} %{buildroot}/%{_bindir}/xmtr
-install -D -p -m 644 %{SOURCE4} %{buildroot}/%{_datadir}/polkit-1/actions/org.fedoraproject.mtr.policy
+install -D -p -m 0755 %{SOURCE2} %{buildroot}/%{_bindir}/xmtr
+install -D -p -m 644 %{SOURCE3} %{buildroot}/%{_datadir}/polkit-1/actions/org.fedoraproject.mtr.policy
 install -D -p -m 644 img/mtr_icon.xpm %{buildroot}/%{_datadir}/pixmaps/mtr_icon.xpm
 make DESTDIR=%{buildroot} install
 
@@ -95,6 +93,9 @@ desktop-file-install \
 %endif
 
 %changelog
+* Fri Oct 18 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-4
+- rebuild with new upstream tarball for release 0.85 (#1020926)
+
 * Tue Oct 01 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-3
 - enable hardened build
 - migrate from consolehelper to policykit (#502750)
