@@ -3,7 +3,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.85
-Release: 4%{?dist}
+Release: 5%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
@@ -93,6 +93,9 @@ desktop-file-install \
 %endif
 
 %changelog
+* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2:0.85-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
+
 * Fri Oct 18 2013 Michal Sekletar <msekleta@redhat.com> - 2:0.85-4
 - rebuild with new upstream tarball for release 0.85 (#1020926)
 
