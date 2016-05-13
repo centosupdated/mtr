@@ -2,8 +2,8 @@
 
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.85
-Release: 8%{?dist}
+Version: 0.86
+Release: 1%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
@@ -12,14 +12,6 @@ Source: ftp://ftp.bitwizard.nl/mtr/%{name}-%{version}.tar.gz
 Source1: net-x%{name}.desktop
 Source2: mtr-gtk-pkexec-wrapper.sh
 Source3: org.fedoraproject.mtr.policy
-
-Patch1: mtr-crash-in-xml-mode.patch
-Patch2: mtr-xml-format-fixes.patch
-Patch3: mtr-default-hostname.patch
-Patch4: mtr-ipv6-on-ipv4-only.patch
-Patch5: mtr-introduce-grace-period.patch
-Patch6: mtr-query-all-ipv6-nameservers.patch
-Patch7: mtr-missing-documentation.patch
 
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
 BuildRequires: autoconf automake libtool
@@ -41,14 +33,6 @@ diagnostic tool.
 
 %prep
 %setup -q
-
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
 
 %build
 export CFLAGS="%{optflags} -fPIE"
@@ -93,6 +77,9 @@ desktop-file-install \
 %endif
 
 %changelog
+* Fri May 13 2016 Michal Sekletar <msekleta@redhat.com> - 2:0.86-1
+- rebase to 0.86
+
 * Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2:0.85-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
