@@ -2,8 +2,8 @@
 
 Summary: A network diagnostic tool
 Name: mtr
-Version: 0.86
-Release: 2%{?dist}
+Version: 0.87
+Release: 1%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
@@ -15,6 +15,8 @@ Source3: org.fedoraproject.mtr.policy
 
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
 BuildRequires: autoconf automake libtool
+
+Patch1: 0001-Don-t-copy-Makefile.dist-to-Makefile-in-distclean.patch
 
 %description
 Mtr is a network diagnostic tool that combines ping and traceroute
@@ -32,12 +34,13 @@ The mtr-gtk package provides the GTK+ interface for the mtr network
 diagnostic tool.
 
 %prep
-%setup -q
+%autosetup -S git_am
 
 %build
 export CFLAGS="%{optflags} -fPIE"
 export LDFLAGS="-z now -pie"
 
+./bootstrap.sh
 %configure --enable-gtk2
 make %{?_smp_mflags} && mv mtr xmtr.bin && make distclean
 %configure --without-gtk
@@ -77,6 +80,9 @@ desktop-file-install \
 %endif
 
 %changelog
+* Tue Feb 28 2017 Michal Sekletar <msekleta@redhat.com> - 2:0.87-1
+- Rebase to latest upstream (#1365128)
+
 * Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2:0.86-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
 
