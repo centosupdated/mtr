@@ -1,3 +1,3 @@
 #!/bin/sh
 
-exec /usr/bin/pkexec /usr/bin/xmtr.bin
+/usr/bin/pkexec /usr/bin/xmtr.bin
