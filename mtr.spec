@@ -3,7 +3,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.87
-Release: 2%{?dist}
+Release: 3%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
@@ -80,6 +80,9 @@ desktop-file-install \
 %endif
 
 %changelog
+* Wed Mar 01 2017 Michal Sekletar <msekleta@redhat.com> - 2:0.87-3
+- One more version bump for the same reason (hopefully last one)
+
 * Wed Mar 01 2017 Michal Sekletar <msekleta@redhat.com> - 2:0.87-2
 - Rebuilt because previous build doesn't have correct dist-tag
 
