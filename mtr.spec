@@ -3,7 +3,7 @@
 Summary: A network diagnostic tool
 Name: mtr
 Version: 0.87
-Release: 4%{?dist}
+Release: 5%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2+
@@ -81,6 +81,9 @@ desktop-file-install \
 %endif
 
 %changelog
+* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2:0.87-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
+
 * Thu Mar  2 2017 Michal Sekletar <msekleta@redhat.com> - 2:0.87-4
 - Don't include git revision in version string
 
