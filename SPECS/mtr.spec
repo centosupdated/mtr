@@ -3,7 +3,7 @@
 Summary: Network diagnostic tool combining 'traceroute' and 'ping'
 Name: mtr
 Version: 0.92
-Release: 1%{?dist}
+Release: 3%{?dist}
 Epoch: 2
 Group: Applications/Internet
 License: GPLv2
@@ -12,6 +12,8 @@ Source0: https://github.com/traviscross/mtr/archive/v%{version}/%{name}-%{versio
 Source1: net-x%{name}.desktop
 Source2: mtr-gtk-pkexec-wrapper.sh
 Source3: org.fedoraproject.mtr.policy
+
+Patch0001: 0001-buildsys-don-t-set-filecaps-nor-setuid-manually-and-.patch
 
 BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
 BuildRequires: autoconf automake libtool git
@@ -49,9 +51,10 @@ the link to each machine. While doing this, it prints running statistics
 about each machine.
 
 %prep
-%setup -q
+%autosetup -S git
 
 %build
+autoreconf -vfi
 export CFLAGS="%{optflags} -fPIE"
 export LDFLAGS="-z now -pie"
 
@@ -92,6 +95,12 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE1}
 %{_datadir}/applications/net-x%{name}.desktop
 
 %changelog
+* Mon Jul 29 2019 Michal Sekletar <msekleta@redhat.com> - 2:0.92-3
+- fix name of the gating config file (#1681042)
+
+* Fri Jul 26 2019 Michal Sekletar <msekleta@redhat.com> - 2:0.92-2
+- don't set setuid and filecaps manually (#1633182)
+
 * Sat Aug 26 2017 Robert Scheck <robert@fedoraproject.org> - 2:0.92-1
 - Rebase to 0.92 (#1458265)
 
