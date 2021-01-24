@@ -2,18 +2,15 @@
 
 Summary: Network diagnostic tool combining 'traceroute' and 'ping'
 Name: mtr
-Version: 0.92
-Release: 7%{?dist}
+Version: 0.94
+Release: 1%{?dist}
 Epoch: 2
 License: GPLv2
 URL: https://www.bitwizard.nl/mtr/
 Source0: https://github.com/traviscross/mtr/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1: net-x%{name}.desktop
-Source2: mtr-gtk-pkexec-wrapper.sh
-Source3: org.fedoraproject.mtr.policy
 
-BuildRequires: make
-BuildRequires: ncurses-devel gtk2-devel desktop-file-utils
+BuildRequires: gcc make ncurses-devel libcap-devel jansson-devel
 BuildRequires: autoconf automake libtool git
 
 %description
@@ -28,17 +25,18 @@ the link to each machine. While doing this, it prints running statistics
 about each machine.
 
 MTR provides two user interfaces: an ncurses interface, useful for the
-command line, e.g. for SSH sessions; and a GTK+ interface for X (provided
+command line, e.g. for SSH sessions; and a GTK interface for X (provided
 in the mtr-gtk package).
 
 %package gtk
-Summary: GTK+ interface for MTR
+Summary: GTK interface for MTR
 Requires: %{name} = %{epoch}:%{version}-%{release}
+BuildRequires: gtk3-devel desktop-file-utils
 
 %description gtk
 MTR combines the functionality of the 'traceroute' and 'ping' programs
 in a single network diagnostic tool. The mtr-gtk package provides the
-GTK+ interface for MTR.
+GTK interface for MTR.
 
 When MTR is started, it investigates the network connection between the
 host MTR runs on and the user-specified destination host. Afterwards it
@@ -51,46 +49,39 @@ about each machine.
 %setup -q
 
 %build
-export CFLAGS="%{optflags} -fPIE"
-export LDFLAGS="-z now -pie"
-
-# Upstream forgot to ship .tarball-version
-echo "%{version}" > .tarball-version
-
 ./bootstrap.sh
 %configure --with-gtk
-%make_build && mv -f mtr xmtr.bin && make distclean
+%make_build && mv -f mtr xmtr && make distclean
 %configure --without-gtk
 %make_build
 
 %install
-install -D -p -m 0755 mtr %{buildroot}%{_sbindir}/mtr
-install -D -p -m 0755 xmtr.bin %{buildroot}%{_bindir}/xmtr.bin
-install -D -p -m 0755 %{SOURCE2} %{buildroot}%{_bindir}/xmtr
-install -D -p -m 0644 %{SOURCE3} %{buildroot}%{_datadir}/polkit-1/actions/org.fedoraproject.mtr.policy
-install -D -p -m 0644 img/mtr_icon.xpm %{buildroot}%{_datadir}/pixmaps/mtr_icon.xpm
 %make_install
+install -D -p -m 0755 xmtr %{buildroot}%{_bindir}/xmtr
+install -D -p -m 0644 img/mtr_icon.xpm %{buildroot}%{_datadir}/pixmaps/mtr_icon.xpm
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE1}
 
 %files
-%{!?_licensedir:%global license %%doc}
 %license COPYING
-%doc AUTHORS FORMATS NEWS README SECURITY
+%doc AUTHORS FORMATS NEWS README.md SECURITY
 %{_sbindir}/%{name}
-%caps(cap_net_raw=pe) %{_sbindir}/%{name}-packet
-%{_mandir}/man8/*
+%attr(0755,root,root) %caps(cap_net_raw=pe) %{_sbindir}/%{name}-packet
+%{_mandir}/man8/%{name}.8*
+%{_mandir}/man8/%{name}-packet.8*
 %dir %{_datadir}/bash-completion/
 %dir %{_datadir}/bash-completion/completions/
 %{_datadir}/bash-completion/completions/%{name}
 
 %files gtk
 %{_bindir}/xmtr
-%{_bindir}/xmtr.bin
 %{_datadir}/pixmaps/mtr_icon.xpm
-%{_datadir}/polkit-1/actions/org.fedoraproject.mtr.policy
 %{_datadir}/applications/net-x%{name}.desktop
 
 %changelog
+* Sun Jan 24 2021 Robert Scheck <robert@fedoraproject.org> - 2:0.94-1
+- Rebase to 0.94 (#1742473, #1840079)
+- Drop policykit wrapper for xmtr due to libcap (#1488417, #1488418)
+
 * Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2:0.92-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
