@@ -2,16 +2,13 @@
 
 Summary: Network diagnostic tool combining 'traceroute' and 'ping'
 Name: mtr
-Version: 0.94
-Release: 4%{?dist}
+Version: 0.95
+Release: 1%{?dist}
 Epoch: 2
 License: GPLv2
 URL: https://www.bitwizard.nl/mtr/
 Source0: https://github.com/traviscross/mtr/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1: net-x%{name}.desktop
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1488417
-Patch0: mtr-0.94-gtk.patch
 
 BuildRequires: gcc make ncurses-devel libcap-devel jansson-devel
 BuildRequires: autoconf automake libtool git
@@ -50,7 +47,6 @@ about each machine.
 
 %prep
 %setup -q
-%patch0 -p1 -b .gtk
 
 %build
 ./bootstrap.sh
@@ -82,6 +78,9 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE1}
 %{_datadir}/applications/net-x%{name}.desktop
 
 %changelog
+* Thu Jan 13 2022 Robert Scheck <robert@fedoraproject.org> - 2:0.95-1
+- Rebase to 0.95 (#2039260)
+
 * Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2:0.94-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
