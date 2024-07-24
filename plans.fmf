@@ -1,0 +1,10 @@
+/tier1-internal:
+    discover:
+        how: fmf
+        url: https://gitlab.com/redhat/rhel/tests/mtr.git
+        filter: 'tier: 1'
+    execute:
+        how: tmt
+    adjust:
+        enabled: false
+        when: distro == centos-stream or distro == fedora
